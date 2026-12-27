@@ -31,6 +31,23 @@
     qi.innerHTML='<span>Accesos institucionales</span><a href="http://172.16.1.8" target="_blank" rel="noopener noreferrer">IMEDIG · Imágenes médicas</a><a href="http://172.16.1.9/xavia.web/Account/Login.aspx?ReturnUrl=%2fxavia.web%2f" target="_blank" rel="noopener noreferrer">XAVIA · Imágenes médicas</a><a href="https://webmail.sld.cu" target="_blank" rel="noopener noreferrer">Webmail SLD</a>';
     quick.appendChild(qi);document.body.insertBefore(quick,document.body.firstChild);document.body.insertBefore(header,document.body.firstChild);
   }
+  function handleBrokenImages(){
+    document.querySelectorAll("img").forEach(function(img){
+      function fallback(){
+        if(!img.isConnected)return;
+        var box=document.createElement("div");
+        box.className="image-placeholder";
+        box.setAttribute("role","img");
+        box.setAttribute("aria-label",img.alt||"Imagen no disponible");
+        var w=parseInt(img.getAttribute("width"),10),h=parseInt(img.getAttribute("height"),10);
+        if(w&&h)box.style.aspectRatio=w+"/"+h;
+        box.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>Imagen no disponible</span>';
+        img.replaceWith(box);
+      }
+      img.addEventListener("error",fallback,{once:true});
+      if(img.complete&&img.naturalWidth===0)fallback();
+    });
+  }
   function normalizeLegacy(){
     document.querySelectorAll("a").forEach(function(a){
       var label=(a.textContent||"").trim().toLowerCase();
@@ -38,6 +55,6 @@
     });
     document.querySelectorAll('img[src*="toplogo4"]').forEach(function(img){var row=img.closest("tr");if(row)row.classList.add("legacy-masthead");});
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){addShell();normalizeLegacy();});
-  else{addShell();normalizeLegacy();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){addShell();normalizeLegacy();handleBrokenImages();});
+  else{addShell();normalizeLegacy();handleBrokenImages();}
 })();
