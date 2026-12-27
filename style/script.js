@@ -1,8 +1,8 @@
 /* Shared navigation and institutional quick links */
 (function(){
   "use strict";
-  var rootDepth = (location.pathname.match(/\//g)||[]).length - 1;
-  var prefix = "../".repeat(Math.max(0,rootDepth));
+  var nestedPage = /\/(docencia|capg|contactos|eventos)\//i.test(location.pathname);
+  var prefix = nestedPage ? "../" : "";
   var links = [
     ["Inicio","index.html"],
     ["El hospital","arnaldo.html"],
@@ -11,7 +11,10 @@
     ["Eventos","eventos/eventos.html"],
     ["Contacto","contactos/contactos.html"]
   ];
-  window.MM_preloadImages = window.MM_preloadImages || function(){};\n  window.MM_swapImage = window.MM_swapImage || function(){};\n  window.MM_swapImgRestore = window.MM_swapImgRestore || function(){};\n  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
+  window.MM_preloadImages = window.MM_preloadImages || function(){};
+  window.MM_swapImage = window.MM_swapImage || function(){};
+  window.MM_swapImgRestore = window.MM_swapImgRestore || function(){};
+  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
   function addShell(){
     if(document.querySelector(".site-header"))return;
     var header=el("header","site-header");
@@ -29,7 +32,7 @@
     quick.appendChild(qi);document.body.insertBefore(quick,document.body.firstChild);document.body.insertBefore(header,document.body.firstChild);
   }
   function normalizeLegacy(){
-    document.querySelectorAll('a').forEach(function(a){
+    document.querySelectorAll("a").forEach(function(a){
       var label=(a.textContent||"").trim().toLowerCase();
       if(label==="correo"||/webmail\.sld\.cu/i.test(a.href)){a.href="https://webmail.sld.cu";a.target="_blank";a.rel="noopener noreferrer";}
     });
