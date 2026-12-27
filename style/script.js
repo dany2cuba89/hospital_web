@@ -11,7 +11,7 @@
     ["Eventos","eventos/eventos.html"],
     ["Contacto","contactos/contactos.html"]
   ];
-  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
+  window.MM_preloadImages = window.MM_preloadImages || function(){};\n  window.MM_swapImage = window.MM_swapImage || function(){};\n  window.MM_swapImgRestore = window.MM_swapImgRestore || function(){};\n  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
   function addShell(){
     if(document.querySelector(".site-header"))return;
     var header=el("header","site-header");
