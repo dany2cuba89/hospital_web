@@ -1,0 +1,56 @@
+/* Hospital Arnaldo Milián Castro — sistema visual institucional */
+:root{--hamc-ink:#17364b;--hamc-navy:#103d5b;--hamc-blue:#176b91;--hamc-teal:#159b91;--hamc-mint:#e8f5f2;--hamc-paper:#f4f8fb;--hamc-line:#dce7ed;--hamc-muted:#627889;--hamc-white:#fff;--hamc-shadow:0 18px 48px rgba(20,55,77,.10);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--hamc-ink);background:var(--hamc-paper)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0!important;background:var(--hamc-paper)!important;color:var(--hamc-ink);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:16px;line-height:1.65}
+a{color:var(--hamc-blue);text-decoration:none;transition:color .18s ease}
+a:hover{color:var(--hamc-teal);text-decoration:none}
+img{max-width:100%;height:auto}
+.site-header{position:relative;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--hamc-line);box-shadow:0 5px 24px rgba(16,61,91,.06)}
+.site-header__inner{width:min(1180px,calc(100% - 40px));margin:auto;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.site-brand{display:flex;align-items:center;gap:13px;color:var(--hamc-ink);min-width:260px}
+.site-brand:hover{color:var(--hamc-ink)}
+.site-brand__mark{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,var(--hamc-blue),var(--hamc-teal));color:#fff;box-shadow:0 8px 20px rgba(21,122,145,.2)}
+.site-brand__name{display:block;font-size:15px;font-weight:800;line-height:1.15;letter-spacing:.01em}
+.site-brand__sub{display:block;margin-top:4px;color:var(--hamc-muted);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.site-nav a{padding:10px 12px;border-radius:10px;color:#39566a;font-size:13px;font-weight:700}
+.site-nav a:hover,.site-nav a[aria-current=page]{background:var(--hamc-mint);color:var(--hamc-blue)}
+.site-nav .site-nav__external{background:var(--hamc-navy);color:#fff;padding-inline:16px}
+.site-nav .site-nav__external:hover{background:var(--hamc-teal);color:#fff}
+.site-quickbar{background:var(--hamc-navy);color:#e9f4f8}
+.site-quickbar__inner{width:min(1180px,calc(100% - 40px));margin:auto;min-height:38px;display:flex;align-items:center;justify-content:flex-end;gap:22px;font-size:12px;font-weight:650}
+.site-quickbar a{color:#fff;opacity:.92}.site-quickbar a:hover{opacity:1;color:#9de6dc}
+.legacy-masthead{display:none!important}
+.site-footer{margin-top:64px;background:#0e3048;color:#d9e8ef;padding:30px 20px}
+.site-footer__inner{width:min(1180px,100%);margin:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.site-footer a{color:#a6e2dc}
+body>table{width:100%!important;border-collapse:collapse}
+body>table table{max-width:100%}
+body>table td{font-family:inherit}
+body>table td[background]{background-image:none!important}
+body>table td[height="24"],body>table td[height="44"]{background:#0e3048!important;color:#e5f0f5!important;padding:12px!important}
+body>table td[height="24"] a,body>table td[height="44"] a{color:#b8e7e2!important}
+body>table table[bgcolor],body>table table[height]{background:transparent!important}
+body>table table[width="80%"]{width:min(1120px,calc(100% - 40px))!important;margin:36px auto!important}
+body>table table[width="80%"] td{vertical-align:top}
+h1,h2,h3{color:var(--hamc-navy);line-height:1.2;letter-spacing:-.025em}
+h1{font-size:clamp(28px,4vw,42px);margin:0 0 22px}
+h2{font-size:clamp(21px,2.5vw,28px);margin:32px 0 16px}
+h3{font-size:19px}
+p,li{color:#40596b}
+p{margin:0 0 16px}
+body>table table table{border-collapse:separate;border-spacing:0}
+body>table table table td{padding:12px}
+body>table img{border-radius:12px;object-fit:cover}
+body>table a:not(.site-brand){font-weight:600}
+.producthdr{color:var(--hamc-navy);font-weight:800;letter-spacing:.04em}
+#contenidoTexto{max-width:100%;margin:auto}
+#contenidoTitulo{font-size:clamp(28px,4vw,42px)}
+#contenidoHijos{background:#fff;border:1px solid var(--hamc-line);border-radius:20px;padding:clamp(20px,4vw,42px);box-shadow:var(--hamc-shadow)}
+#hijos{list-style:none;margin:0;padding:0}
+.hijosDescripcion{font-size:17px;line-height:1.85;color:#40596b}
+.seccionMas a{display:inline-flex;padding:10px 16px;border-radius:10px;background:var(--hamc-navy);color:white}
+.clearfix:after{content:"";display:block;clear:both}
+.baseline,.baseline1,.sidelinks2{font-family:inherit!important;font-size:12px!important}
+@media(max-width:800px){.site-header__inner{width:calc(100% - 28px);padding:14px 0;align-items:flex-start;flex-direction:column;gap:12px}.site-brand{min-width:0}.site-nav{justify-content:flex-start;width:100%;gap:3px}.site-nav a{padding:8px 9px;font-size:12px}.site-quickbar__inner{width:calc(100% - 28px);justify-content:flex-start;gap:14px;flex-wrap:wrap;padding:8px 0}.site-footer__inner{display:block}body>table table[width="80%"]{width:calc(100% - 28px)!important;margin:22px auto!important}body>table table[width="80%"] td{display:block;width:100%!important}body>table img{max-width:100%;height:auto}}
